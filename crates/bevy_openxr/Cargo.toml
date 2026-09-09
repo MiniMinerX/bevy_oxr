@@ -8,7 +8,7 @@ license.workspace = true
 keywords = ["gamedev", "bevy", "Xr", "Vr", "OpenXR"]
 
 [features]
-default = ["vulkan", "openxr-static"]
+default = ["vulkan", "openxr-loaded"]
 vulkan = ["dep:ash", "dep:android_system_properties"]
 d3d12 = ["wgpu/dx12", "wgpu-hal/dx12", "dep:winapi"]
 fb_passthrough = []
