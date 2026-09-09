@@ -264,12 +264,13 @@ impl OxrInitPlugin {
         #[cfg(all(feature = "openxr-static", feature = "openxr-loaded"))]
         compile_error!("Cannot enable both 'openxr-static' and 'openxr-loaded' features. Choose one.");
 
-        #[cfg(all(not(feature = "openxr-static"), not(feature = "openxr-loaded")))]
-        compile_error!("Must enable either 'openxr-static' or 'openxr-loaded' feature.");
-
+        // Neither feature means "loaded": a downstream crate that depends on
+        // this one with `default-features = false` and only `vulkan` (bevy-suis
+        // via bevy_xr_utils) must still build, and the runtime loader is the
+        // shape every Olympus binary ships with (openxr_loader.dll beside it).
         #[cfg(feature = "openxr-static")]
         let entry = OxrEntry(openxr::Entry::linked());
-        #[cfg(feature = "openxr-loaded")]
+        #[cfg(not(feature = "openxr-static"))]
         let entry = OxrEntry(unsafe { openxr::Entry::load()? });
 
         #[cfg(target_os = "android")]
